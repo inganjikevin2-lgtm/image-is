@@ -1,151 +1,135 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="rw">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101020">
 <title>Inganji Media Store</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101020;
-  color: white;
-}
-header {
-  background: #191936;
-  padding: 20px;
-  text-align: center;
-}
-header h1 { color: #00e5ff; }
-nav { padding: 15px; text-align: center; }
-nav a {
-  color: white;
-  margin: 12px;
-  text-decoration: none;
-}
-.hero {
-  text-align: center;
-  padding: 45px 15px;
-}
-button {
-  background: #00c8ff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.container {
-  padding: 20px;
-}
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-.card {
-  background: #20203b;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: center;
-}
-.card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-audio { width: 100%; }
-.price { color: #00e5ff; }
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #191936;
-}
+:root{--bg:#0c1020;--panel:#171d34;--panel2:#202943;--cyan:#00d9ff;--purple:#8b5cf6;--muted:#aab4ca;--white:#f7f9ff;--line:#2b3552;--green:#21c58e;--red:#ff6174}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.topbar{background:#11182c;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:10}.brand{font-weight:900;font-size:22px;color:var(--cyan);letter-spacing:1px}.brand span{color:white}.nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.nav a{color:#dce5f7;text-decoration:none;font-size:14px}.nav a:hover{color:var(--cyan)}.btn{background:linear-gradient(110deg,var(--cyan),#548bff);color:#07101d;padding:11px 17px;border-radius:9px;font-weight:800}.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.btn.danger{background:#542638;color:#ffdce1}.btn.small{padding:8px 11px;font-size:13px}.hero{padding:76px 6% 65px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#203c65 0,transparent 65%)}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,64px);margin:14px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:620px;margin:0 auto 25px;line-height:1.7}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.stat{padding:12px 20px;background:#17243a;border:1px solid #2b4564;border-radius:12px;color:#dcecff}.section{padding:36px 6%;max-width:1400px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}.section h2{margin:0 0 8px;font-size:27px}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.field{background:#0e1527;border:1px solid var(--line);border-radius:9px;color:white;padding:11px 12px;min-width:170px;max-width:100%}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;overflow:hidden}.cover{width:100%;height:165px;object-fit:cover;background:#28344e;border-radius:10px}.placeholder{height:165px;border-radius:10px;background:linear-gradient(135deg,#202b48,#273d62);display:grid;place-items:center;font-size:48px}.card h3{margin:13px 0 6px}.card p{color:var(--muted);font-size:14px;line-height:1.5}.price{color:var(--cyan);font-weight:900;font-size:18px}.card audio{width:100%;margin:8px 0}.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.footer{padding:30px 6%;background:#11182c;text-align:center;color:var(--muted);margin-top:40px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px}.modal-box{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.modal-box h2{margin-top:0}.formgrid{display:grid;gap:12px}.formgrid label{display:grid;gap:6px;color:#cbd5e1;font-size:13px}.formgrid input,.formgrid textarea,.formgrid select{width:100%;background:#0d1527;color:white;border:1px solid var(--line);padding:11px;border-radius:8px}.formgrid textarea{min-height:75px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.dash{padding:28px 5%;max-width:1450px;margin:auto}.dash-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}.dash-stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:13px}.dash-stat strong{display:block;font-size:25px;color:var(--cyan);margin-top:8px}.dash-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}.panel h3{margin-top:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.pill{font-size:11px;border-radius:30px;padding:5px 8px;background:#153d3a;color:#75e6c2}.notice{background:#352d19;border:1px solid #69572a;color:#ffe5a3;padding:13px;border-radius:10px;font-size:13px;line-height:1.55;margin:14px 0}.mobile-menu{display:none}@media(max-width:760px){.topbar{padding:13px 4%;align-items:flex-start}.nav{gap:11px}.nav a{font-size:12px}.dash-grid{grid-template-columns:1fr}.hero{padding:55px 5%}.section{padding:28px 5%}}@media(max-width:520px){.topbar{flex-direction:column}.nav{width:100%;justify-content:space-between}.brand{font-size:19px}.products{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.card{padding:10px}.cover,.placeholder{height:125px}.card h3{font-size:15px}.card-actions .btn{padding:8px;font-size:12px}.field{min-width:0;width:100%}.toolbar{width:100%}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>INGANJI MEDIA STORE</h1>
-<p>Buy Full Songs & Beautiful Photos</p>
+<header class="topbar">
+  <a class="brand" href="#home" style="text-decoration:none">INGANJI <span>MEDIA STORE</span></a>
+  <nav class="nav">
+    <a href="#home">Ahabanza</a><a href="#songs">Indirimbo</a><a href="#photos">Amafoto</a><a href="#contact">Twandikire</a>
+    <button class="btn small" onclick="openLogin()">Admin</button>
+  </nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#songs">Songs</a>
-<a href="#photos">Photos</a>
-<a href="#contact">Contact</a>
-</nav>
-
+<main id="store">
 <section class="hero" id="home">
-<h2>Welcome to Inganji Media Store</h2>
-<p>Discover and buy your favorite music and photos.</p>
+  <div class="eyebrow">WELCOME TO INGANJI MEDIA STORE</div>
+  <h1>Umuziki n'amafoto <span>byiza</span></h1>
+  <p>Menya, umva kandi ugure indirimbo n'amafoto ukunda. Ibihangano byawe, ahantu hamwe.</p>
+  <a class="btn" href="#songs" style="display:inline-block;text-decoration:none">Reba ibicuruzwa</a>
+  <div class="stats"><div class="stat">🎵 <b id="songCount">0</b> Indirimbo</div><div class="stat">🖼️ <b id="photoCount">0</b> Amafoto</div><div class="stat">⚡ Byoroshye gukoresha</div></div>
 </section>
 
-<div class="container" id="songs">
-<h2>🎵 Full Songs</h2>
-<div class="products">
+<section class="section" id="songs">
+  <div class="section-head"><div><h2>🎵 Indirimbo</h2><div class="muted">Umva sample cyangwa ugure indirimbo.</div></div>
+  <div class="toolbar"><input class="field" id="songSearch" placeholder="Shakisha indirimbo..." oninput="renderProducts()"></div></div>
+  <div class="products" id="songProducts"></div>
+</section>
+<section class="section" id="photos">
+  <div class="section-head"><div><h2>🖼️ Amafoto</h2><div class="muted">Amafoto meza ushobora kugura.</div></div>
+  <div class="toolbar"><input class="field" id="photoSearch" placeholder="Shakisha ifoto..." oninput="renderProducts()"></div></div>
+  <div class="products" id="photoProducts"></div>
+</section>
+<section class="section" id="contact">
+  <div class="panel"><h2>📞 Twandikire</h2><p class="muted">Ufite ikibazo cyangwa ushaka kugura? Twandikire kuri WhatsApp cyangwa email.</p>
+  <p>WhatsApp: <b id="publicPhone">Shyiramo nimero yawe muri Dashboard</b></p><p>Email: <b id="publicEmail">Shyiramo email yawe muri Dashboard</b></p>
+  <a id="contactWhatsApp" class="btn" href="#" target="_blank">Twandikire kuri WhatsApp</a></div>
+</section>
+</main>
 
-<div class="card">
-<h3>My Song 1</h3>
-<audio controls>
-<source src="song1.mp3" type="audio/mpeg">
-</audio>
-<p class="price">Price: 500 RWF</p>
-<a href="song1.mp3" download>
-<button>Download</button>
-</a>
+<section id="dashboard" class="hidden">
+<div class="dash">
+  <div class="dash-head"><div><div class="eyebrow">ADMIN CONTROL CENTER</div><h1 style="margin:6px 0">Dashboard</h1><div class="muted">Murakaza neza muri Inganji Media Store</div></div><div class="toolbar"><button class="btn secondary" onclick="showStore()">Reba urubuga</button><button class="btn danger" onclick="logout()">Sohoka</button></div></div>
+  <div class="dash-stats">
+    <div class="dash-stat">Ibicuruzwa byose<strong id="totalProducts">0</strong></div>
+    <div class="dash-stat">Indirimbo<strong id="totalSongs">0</strong></div>
+    <div class="dash-stat">Amafoto<strong id="totalPhotos">0</strong></div>
+    <div class="dash-stat">Amakuru y'ibicuruzwa<strong id="totalSales">0</strong></div>
+  </div>
+  <div class="dash-grid">
+    <div>
+      <div class="panel"><div class="section-head"><h3>➕ Ongeramo igicuruzwa</h3></div>
+        <form class="formgrid" id="productForm">
+          <label>Ubwoko<select id="pType"><option value="song">Indirimbo</option><option value="photo">Ifoto</option></select></label>
+          <label>Izina<input id="pName" required placeholder="Urugero: Indirimbo nshya"></label>
+          <label>Igiciro (RWF)<input id="pPrice" type="number" min="0" required placeholder="500"></label>
+          <label>Ibisobanuro<textarea id="pDescription" placeholder="Andika ibisobanuro..."></textarea></label>
+          <label>Hitamo file (MP3 cyangwa JPG/PNG/WEBP)<input id="pFile" type="file" accept="audio/mpeg,audio/*,image/*" required></label>
+          <button class="btn" type="submit">Bika igicuruzwa</button>
+        </form>
+        <div class="muted" style="font-size:12px;margin-top:10px">Files zibikwa muri browser ukoresha (IndexedDB). Koresha browser imwe n'igikoresho kimwe kugira ngo uzibone.</div>
+      </div>
+      <div class="panel"><h3>📦 Ibicuruzwa byawe</h3><div class="tablewrap"><table><thead><tr><th>Izina</th><th>Ubwoko</th><th>Igiciro</th><th>Ibikorwa</th></tr></thead><tbody id="adminProducts"></tbody></table></div></div>
+    </div>
+    <div>
+      <div class="panel"><h3>⚙️ Igenamiterere</h3><form class="formgrid" id="settingsForm">
+        <label>Nimero ya WhatsApp (urugero 2507XXXXXXXX)<input id="setPhone" placeholder="2507XXXXXXXX"></label>
+        <label>Email<input id="setEmail" type="email" placeholder="you@example.com"></label>
+        <button class="btn" type="submit">Bika igenamiterere</button>
+      </form></div>
+      <div class="panel"><h3>🧾 Amakuru y'ubuguzi</h3><p class="muted" style="font-size:13px">Iyi ni prototype: ubuguzi bukorwa binyuze kuri WhatsApp. Shyiramo nimero yawe muri igenamiterere. Nta kwishyura online cyangwa kwemeza ubwishyu byikora birimo.</p><div class="notice">Kugira ngo wishyurize abakiriya Mobile Money/online kandi ugire admin login itekanye, uzakenera backend na payment gateway. Iyi dashboard ibika amakuru muri browser gusa.</div></div>
+      <div class="panel"><h3>🔐 Umutekano</h3><p class="muted" style="font-size:13px">Ijambo ry'ibanga rya mbere ni <b>isaac@123</b>. Hindura login n'umutekano wa server mbere yo gushyira urubuga kuri internet. Ntukoreshe demo login ku rubuga nyarwo.</p><button class="btn secondary small" onclick="changePassword()">Hindura ijambo ry'ibanga rya demo</button></div>
+    </div>
+  </div>
 </div>
+</section>
 
-<div class="card">
-<h3>My Song 2</h3>
-<audio controls>
-<source src="song2.mp3" type="audio/mpeg">
-</audio>
-<p class="price">Price: 500 RWF</p>
-<a href="song2.mp3" download>
-<button>Download</button>
-</a>
-</div>
+<div class="modal hidden" id="loginModal"><div class="modal-box"><h2>🔐 Admin Login</h2><p class="muted">Injira kugira ngo ucunge urubuga.</p><form id="loginForm" class="formgrid"><label>Ijambo ry'ibanga<input id="adminPassword" type="password" required placeholder="Andika password"></label><div id="loginError" style="color:#ff8291;font-size:13px"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeLogin()">Funga</button><button class="btn">Injira</button></div></form></div></div>
+<div class="modal hidden" id="editModal"><div class="modal-box"><h2>Hindura igicuruzwa</h2><form id="editForm" class="formgrid"><input id="editId" type="hidden"><label>Izina<input id="editName" required></label><label>Igiciro (RWF)<input id="editPrice" type="number" min="0" required></label><label>Ibisobanuro<textarea id="editDescription"></textarea></label><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeEdit()">Reka</button><button class="btn">Bika impinduka</button></div></form></div></div>
+<footer class="footer">© <span id="year"></span> Inganji Media Store. All Rights Reserved.</footer>
 
-</div>
-</div>
-
-<div class="container" id="photos">
-<h2>🖼️ Beautiful Photos</h2>
-<div class="products">
-
-<div class="card">
-<img src="photo1.jpg" alt="Photo 1">
-<h3>Photo 1</h3>
-<p class="price">Price: 300 RWF</p>
-<a href="photo1.jpg" download>
-<button>Download</button>
-</a>
-</div>
-
-<div class="card">
-<img src="photo2.jpg" alt="Photo 2">
-<h3>Photo 2</h3>
-<p class="price">Price: 300 RWF</p>
-<a href="photo2.jpg" download>
-<button>Download</button>
-</a>
-</div>
-
-</div>
-</div>
-
-<div class="container" id="contact">
-<h2>Contact Us</h2>
-<p>Email: your@email.com</p>
-<p>Phone: +250 7XXXXXXXX</p>
-</div>
-
-<footer>
-<p>© 2026 Inganji Media Store. All Rights Reserved.</p>
-</footer>
-
+<script>
+const DB_NAME='InganjiMediaDB', STORE='products';
+let db, products=[], objectUrls=[];
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function tx(mode){return db.transaction(STORE,mode).objectStore(STORE)}
+function getAll(){return new Promise((resolve,reject)=>{const r=tx('readonly').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveProduct(p){return new Promise((resolve,reject)=>{const r=tx('readwrite').add(p);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function updateProduct(p){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(p);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function deleteProduct(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(Number(id));r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function money(n){return Number(n||0).toLocaleString('en-US')+' RWF'}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fileUrl(blob){const u=URL.createObjectURL(blob);objectUrls.push(u);return u}
+function renderProducts(){
+ objectUrls.forEach(URL.revokeObjectURL);objectUrls=[];
+ const songs=products.filter(p=>p.type==='song'&&p.name.toLowerCase().includes(($('songSearch').value||'').toLowerCase()));
+ const photos=products.filter(p=>p.type==='photo'&&p.name.toLowerCase().includes(($('photoSearch').value||'').toLowerCase()));
+ $('songProducts').innerHTML=songs.length?songs.map(p=>cardHTML(p)).join(''):'<div class="empty">Nta ndirimbo zihari. Zongerere muri Admin Dashboard.</div>';
+ $('photoProducts').innerHTML=photos.length?photos.map(p=>cardHTML(p)).join(''):'<div class="empty">Nta mafoto ahari. Yongerere muri Admin Dashboard.</div>';
+ $('songCount').textContent=products.filter(p=>p.type==='song').length;$('photoCount').textContent=products.filter(p=>p.type==='photo').length;
+ if(!$('dashboard').classList.contains('hidden'))renderAdmin();
+}
+function cardHTML(p){const url=fileUrl(p.file);const media=p.type==='song'?`<div class="placeholder">🎵</div><audio controls preload="none" src="${url}"></audio>`:`<img class="cover" src="${url}" alt="${safe(p.name)}">`;return `<article class="card">${media}<h3>${safe(p.name)}</h3><p>${safe(p.description||'')}</p><div class="price">${money(p.price)}</div><div class="card-actions"><button class="btn small" onclick="buyProduct(${p.id})">Gura ubu</button></div></article>`}
+function renderAdmin(){
+ $('totalProducts').textContent=products.length;$('totalSongs').textContent=products.filter(p=>p.type==='song').length;$('totalPhotos').textContent=products.filter(p=>p.type==='photo').length;$('totalSales').textContent=localStorage.getItem('inganjiSales')||'0';
+ $('adminProducts').innerHTML=products.length?products.map(p=>`<tr><td>${safe(p.name)}</td><td>${p.type==='song'?'Indirimbo':'Ifoto'}</td><td>${money(p.price)}</td><td><button class="btn secondary small" onclick="editProduct(${p.id})">Hindura</button> <button class="btn danger small" onclick="removeProduct(${p.id})">Siba</button></td></tr>`).join(''):'<tr><td colspan="4">Nta bicuruzwa urashyiramo.</td></tr>';
+}
+function buyProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const phone=localStorage.getItem('inganjiPhone')||'';const msg=encodeURIComponent(`Muraho, ndashaka kugura: ${p.name} - ${money(p.price)}. Mwampa amakuru yo kwishyura?`);if(!phone){alert('Nyirurubuga ntarashyiramo nimero ya WhatsApp.');return}window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');localStorage.setItem('inganjiSales',String(Number(localStorage.getItem('inganjiSales')||0)+1));renderAdmin()}
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('pFile').files[0],type=$('pType').value;if(!f)return;if(type==='song'&&!f.type.startsWith('audio/')){alert('Hitamo audio file.');return}if(type==='photo'&&!f.type.startsWith('image/')){alert('Hitamo ifoto.');return}try{await saveProduct({type,name:$('pName').value.trim(),price:Number($('pPrice').value),description:$('pDescription').value.trim(),file:f,createdAt:Date.now()});e.target.reset();await refresh();alert('Igicuruzwa cyabitswe neza!')}catch(err){alert('Ntibyashobotse kubika file. Gerageza indi ntoya.')}});
+$('editForm').addEventListener('submit',async e=>{e.preventDefault();const p=products.find(x=>x.id===Number($('editId').value));if(!p)return;p.name=$('editName').value.trim();p.price=Number($('editPrice').value);p.description=$('editDescription').value.trim();await updateProduct(p);closeEdit();await refresh()});
+async function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('editName').value=p.name;$('editPrice').value=p.price;$('editDescription').value=p.description||'';$('editModal').classList.remove('hidden')}
+function closeEdit(){$('editModal').classList.add('hidden')}
+async function removeProduct(id){if(confirm('Urashaka koko gusiba iki gicuruzwa?')){await deleteProduct(id);await refresh()}}
+async function refresh(){products=await getAll();renderProducts()}
+function openLogin(){$('loginModal').classList.remove('hidden');$('loginError').textContent=''}
+function closeLogin(){$('loginModal').classList.add('hidden')}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();let pass=localStorage.getItem('inganjiAdminPass');if(!pass||pass==='1234'){pass='isaac@123';localStorage.setItem('inganjiAdminPass',pass)}if($('adminPassword').value===pass){closeLogin();$('store').classList.add('hidden');$('dashboard').classList.remove('hidden');renderAdmin();$('setPhone').value=localStorage.getItem('inganjiPhone')||'';$('setEmail').value=localStorage.getItem('inganjiEmail')||''}else $('loginError').textContent='Ijambo ry’ibanga si ryo.'});
+function showStore(){$('dashboard').classList.add('hidden');$('store').classList.remove('hidden');window.scrollTo(0,0)}
+function logout(){showStore()}
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();localStorage.setItem('inganjiPhone',$('setPhone').value.replace(/\D/g,''));localStorage.setItem('inganjiEmail',$('setEmail').value);updateContact();alert('Igenamiterere ryabitswe!')});
+function updateContact(){const p=localStorage.getItem('inganjiPhone')||'';const em=localStorage.getItem('inganjiEmail')||'';$('publicPhone').textContent=p||'Shyiramo nimero yawe muri Dashboard';$('publicEmail').textContent=em||'Shyiramo email yawe muri Dashboard';$('contactWhatsApp').href=p?`https://wa.me/${p}`:'#'}
+function changePassword(){const old=localStorage.getItem('inganjiAdminPass')||'isaac@123';const current=prompt('Andika password ya none:');if(current!==old){alert('Password ya none si yo.');return}const next=prompt('Andika password nshya (nibura inyuguti 6):');if(next&&next.length>=6){localStorage.setItem('inganjiAdminPass',next);alert('Password yahinduwe.')}else alert('Password igomba kugira nibura inyuguti 6.')}
+$('year').textContent=new Date().getFullYear();updateContact();
+(async()=>{try{db=await openDB();await refresh()}catch(e){alert('Browser yawe ntiyemera kubika data. Gerageza Chrome cyangwa Edge.')}})();
+</script>
 </body>
 </html>
